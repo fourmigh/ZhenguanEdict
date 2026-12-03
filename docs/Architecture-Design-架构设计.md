@@ -124,12 +124,21 @@ graph TB
 
 ## 前端
 
-一个**单文件 `index.html`**，纯静态，无构建、无依赖、无后端：
+两个纯静态页面，无构建、无依赖、无后端：
+
+**`index.html`（图谱）**
 
 - Vanilla JavaScript + CSS，直接读取 `data/topologies.js`
 - 数据以 `window.ZHENGUAN_DATA` 形式加载，`file://` 下可直接打开
 - 切换朝代时，整页配色取自该朝代的 color scheme
 - 键盘 `←` `→` 切换，URL hash 记录当前朝代
+
+**`compare.html`（对比）**
+
+- 读取 `data/scenarios.js`，把同一任务的事件流按虚拟时钟播放
+- 所有选中朝代共用 `t=0`，泳道实时推进，按完成时间排名
+- 完成后展示「用时 × 质量分」散点图，呈现制度权衡
+- 事件流的 `state` 复用 `data/topologies.js` 的状态键，保证与拓扑一致
 
 ---
 

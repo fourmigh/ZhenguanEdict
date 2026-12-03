@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对比 · 同一件事在十个朝代 · ZhenguanEdict</title>
+<style>
+:root {
+  --accent: #D4A84B;
+  --accent-dim: #8B7332;
+  --bg: #14100b;
+  --bg2: #1c1610;
+  --bg3: #2a2118;
+  --border: #453a2c;
+  --text: #e8ddd0;
+  --text-dim: #9a8a7a;
+  --text-muted: #6a5a4a;
+  --ok: #7fbf7f;
+  --bad: #d98080;
+  --warn: #e0b060;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 15% 0%, rgba(212, 168, 75, .09), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.serif {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+/* 顶栏 */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 20px;
+  letter-spacing: .06em;
+}
+
+.brand b { color: var(--accent); font-weight: 600; }
+
+.page-nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.page-nav a {
+  text-decoration: none;
+  color: var(--text-dim);
+  font-size: 13px;
+  letter-spacing: .08em;
+  padding: 5px 14px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: all .2s;
+}
+
+.page-nav a:hover { color: var(--text); }
+
+.page-nav a.active {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* 任务卡 */
+.mission {
+  margin-top: 26px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--bg2);
+  border-radius: 4px;
+  padding: 20px 22px;
+}
+
+.m-label {
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.mission h1 {
+  margin: 8px 0 0;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+.mission .m-summary {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-dim);
+  max-width: 820px;
+}
+
+.acceptance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.acc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.acc i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent-dim);
+  border-radius: 1px;
+  display: inline-block;
+}
+
+/* 选择器 */
+.picker { margin-top: 24px; }
+
+.picker-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--text-dim);
+}
+
+.picker-head .hint { font-size: 11px; color: var(--text-muted); letter-spacing: .04em; }
+
+.dyn-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: .06em;
+  padding: 6px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all .18s;
+  position: relative;
+}
+
+.chip:hover { border-color: var(--accent-dim); color: var(--text); }
+
+.chip.on {
+  color: var(--text);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg2));
+}
+
+.chip.on::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--chip-accent, var(--accent));
+  vertical-align: middle;
+}
+
+/* 控制条 */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: .06em;
+  padding: 8px 22px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text-dim);
+  transition: all .2s;
+}
+
+.btn:hover { color: var(--text); border-color: var(--accent-dim); }
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1308;
+  font-weight: 600;
+}
+
+.btn.primary:hover { filter: brightness(1.08); }
+
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.speed {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.speed button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 11px;
+  background: var(--bg2);
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.speed button:hover { color: var(--text); }
+.speed button.on { background: var(--accent); color: #1a1308; font-weight: 600; }
+
+.clock {
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  min-width: 74px;
+  text-align: right;
+}
+
+/* 泳道 */
+.lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.lane {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--lane-accent, var(--accent));
+  background: var(--bg2);
+  border-radius: 4px;
+  padding: 14px 18px 14px 16px;
+  transition: border-color .25s, opacity .25s;
+}
+
+.lane.done { border-color: color-mix(in srgb, var(--lane-accent) 45%, var(--border)); }
+
+.lane-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 26px;
+}
+
+.rank-badge {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--lane-accent);
+  opacity: 0;
+  transform: scale(.6);
+  transition: all .3s cubic-bezier(.2, .9, .3, 1.4);
+}
+
+.rank-badge.show { opacity: 1; transform: scale(1); }
+
+.lane-name {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 17px;
+  letter-spacing: .06em;
+}
+
+.lane-state {
+  font-size: 11px;
+  letter-spacing: .05em;
+  padding: 2px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: all .25s;
+}
+
+.lane-state.live {
+  color: var(--lane-accent);
+  border-color: color-mix(in srgb, var(--lane-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--lane-accent) 9%, transparent);
+}
+
+.lane-time {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.lane-bar {
+  height: 5px;
+  margin-top: 10px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.lane-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--lane-accent);
+  border-radius: 3px;
+  transition: width .12s linear;
+}
+
+.lane-events {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+.ev {
+  display: flex;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ev .t {
+  flex: 0 0 44px;
+  text-align: right;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ev .who {
+  flex: 0 0 auto;
+  color: var(--lane-accent);
+}
+
+.ev.rejected .txt { color: var(--bad); }
+.ev.approved .txt { color: var(--ok); }
+.ev.warning .txt { color: var(--warn); font-weight: 600; }
+.ev.warning .who { color: var(--warn); }
+
+.lane-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity .35s ease, max-height .35s ease;
+}
+
+.lane-result.show { opacity: 1; max-height: 80px; }
+
+.lane-result b {
+  color: var(--text);
+  font-weight: 600;
+  margin-left: 3px;
+}
+
+.lane-result .score { color: var(--lane-accent); font-weight: 700; }
+
+/* 排名 */
+.ranking-panel { margin-top: 34px; }
+
+h2.section {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+h2.section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+  transform: translateY(-4px);
+}
+
+.rank-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rank-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg2);
+  font-size: 14px;
+}
+
+.rank-list .pos {
+  width: 18px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-list .nm { min-width: 64px; }
+
+.rank-list .bar {
+  flex: 1;
+  height: 4px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rank-list .bar > i {
+  display: block;
+  height: 100%;
+  background: var(--lane-accent, var(--accent));
+  transition: width .15s linear;
+}
+
+.rank-list .meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 120px;
+  text-align: right;
+}
+
+/* 散点图 */
+.summary { margin-top: 38px; }
+
+.summary[hidden] { display: none; }
+
+.scatter-box {
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  border-radius: 4px;
+  padding: 18px;
+}
+
+.scatter-title {
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.scatter-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+canvas#scatter { display: block; width: 100%; }
+
+.summary .note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px 44px; }
+  .mission h1 { font-size: 18px; }
+  .speed { margin-left: 0; }
+  .clock { margin-left: auto; }
+  .lane-result { gap: 4px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">Zhenguan<b>Edict</b></div>
+    <nav class="page-nav">
+      <a href="index.html">图谱</a>
+      <a href="compare.html" class="active">对比</a>
+    </nav>
+  </header>
+
+  <section class="mission">
+    <div class="m-label">基准任务 · 同一件事</div>
+    <h1 id="taskTitle"></h1>
+    <p class="m-summary" id="taskSummary"></p>
+    <div class="acceptance" id="acceptance"></div>
+  </section>
+
+  <section class="picker">
+    <div class="picker-head">
+      <span>选择朝代</span>
+      <span class="hint">可多选，至少两个才有对比</span>
+    </div>
+    <div class="dyn-chips" id="dynChips"></div>
+  </section>
+
+  <section class="controls">
+    <button class="btn primary" id="btnStart">开始</button>
+    <button class="btn" id="btnReset">重置</button>
+    <div class="speed" id="speedGroup">
+      <button type="button" data-speed="0.5">0.5×</button>
+      <button type="button" data-speed="1" class="on">1×</button>
+      <button type="button" data-speed="2">2×</button>
+      <button type="button" data-speed="4">4×</button>
+    </div>
+    <div class="clock" id="clock">0 分</div>
+  </section>
+
+  <section class="lanes" id="lanes"></section>
+
+  <section class="ranking-panel">
+    <h2 class="section">实时排名</h2>
+    <ol class="rank-list" id="rankList"></ol>
+  </section>
+
+  <section class="summary" id="summaryPanel" hidden>
+    <h2 class="section">跑完之后</h2>
+    <div class="scatter-box">
+      <div class="scatter-title">完成用时 × 质量分</div>
+      <div class="scatter-sub">越靠左上越好；这条曲线说明：没有免费的审核，也没有无代价的速度。</div>
+      <canvas id="scatter"></canvas>
+    </div>
+    <p class="note">
+      流程差异来自各朝代真实的状态机定义；完成用时与质量指标为情景编排（<code>source: simulated</code>），
+      用于呈现制度权衡，不代表真实模型执行结果。
+    </p>
+  </section>
+
+</div>
+
+<script src="data/topologies.js"></script>
+<script src="data/scenarios.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var TOPO = window.ZHENGUAN_DATA;
+  var SC = window.ZHENGUAN_SCENARIO;
+
+  if (!TOPO || !SC) {
+    document.getElementById("taskTitle").textContent = "数据未加载";
+    return;
+  }
+
+  var dynBy = {};
+  TOPO.dynasties.forEach(function (d) { dynBy[d.name] = d; });
+
+  var TICK_MS = 50;
+  var MIN_PER_TICK = 0.35;
+
+  var selected = ["yanhuang", "suitang", "qing"];
+  var speed = 1;
+  var running = false;
+  var vtime = 0;
+  var timer = null;
+  var state = {};
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function shortName(d) {
+    return (d.displayName || d.name).split("·")[0].trim();
+  }
+
+  function stateLabel(d, key) {
+    var found = (d.stateMachine.states || []).filter(function (s) { return s.key === key; })[0];
+    return found ? found.label : key;
+  }
+
+  function roleName(d, id) {
+    var found = (d.roles || []).filter(function (r) { return r.roleId === id; })[0];
+    return found ? found.displayName : id;
+  }
+
+  /* ── 任务卡 ── */
+  function renderTask() {
+    $("taskTitle").textContent = SC.task.title;
+    $("taskSummary").textContent = SC.task.summary;
+    $("acceptance").innerHTML = SC.task.acceptance.map(function (a) {
+      return '<span class="acc"><i></i>' + esc(a.label) + "</span>";
+    }).join("");
+  }
+
+  /* ── 朝代选择 ── */
+  function renderChips() {
+    $("dynChips").innerHTML = TOPO.dynasties.map(function (d) {
+      var on = selected.indexOf(d.name) !== -1;
+      return '<button type="button" class="chip' + (on ? " on" : "") +
+        '" data-name="' + d.name + '" style="--chip-accent:' + d.colorScheme.accent + '">' +
+        esc(shortName(d)) + "</button>";
+    }).join("");
+
+    Array.prototype.forEach.call($("dynChips").children, function (btn) {
+      btn.addEventListener("click", function () {
+        if (running) return;
+        var name = btn.getAttribute("data-name");
+        var i = selected.indexOf(name);
+        if (i === -1) {
+          if (selected.length >= 10) return;
+          selected.push(name);
+        } else {
+          if (selected.length <= 2) return;
+          selected.splice(i, 1);
+        }
+        renderChips();
+        buildLanes();
+        updateAll();
+      });
+    });
+  }
+
+  /* ── 泳道 ── */
+  function buildLanes() {
+    var host = $("lanes");
+    host.innerHTML = "";
+    selected.forEach(function (name) {
+      var d = dynBy[name];
+      var run = SC.runs[name];
+      if (!d || !run) return;
+
+      var el = document.createElement("article");
+      el.className = "lane";
+      el.setAttribute("data-name", name);
+      el.style.setProperty("--lane-accent", d.colorScheme.accent);
+      el.innerHTML =
+        '<div class="lane-head">' +
+          '<span class="rank-badge"></span>' +
+          '<span class="lane-name serif">' + esc(shortName(d)) + "</span>" +
+          '<span class="lane-state">待开始</span>' +
+          '<span class="lane-time">—</span>' +
+        "</div>" +
+        '<div class="lane-bar"><div class="lane-fill"></div></div>' +
+        '<div class="lane-events"></div>' +
+        '<div class="lane-result"></div>';
+      host.appendChild(el);
+    });
+
+    $("summaryPanel").hidden = true;
+  }
+
+  function resetState() {
+    selected.forEach(function (name) {
+      var run = SC.runs[name];
+      if (!run) return;
+      state[name] = {
+        pointer: 0,
+        done: false,
+        finishTime: null,
+        events: run.events.slice().sort(function (a, b) { return a.t - b.t; })
+      };
+    });
+  }
+
+  function reset() {
+    stop();
+    vtime = 0;
+    resetState();
+    buildLanes();
+    updateAll();
+    $("clock").textContent = "0 分";
+    $("btnStart").textContent = "开始";
+    $("btnStart").disabled = false;
+    $("summaryPanel").hidden = true;
+  }
+
+  function stop() {
+    running = false;
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function start() {
+    if (running) { stop(); $("btnStart").textContent = "继续"; return; }
+    if (vtime === 0) { resetState(); buildLanes(); }
+    running = true;
+    $("btnStart").textContent = "暂停";
+    timer = setInterval(tick, TICK_MS);
+  }
+
+  /* ── 应用单个事件 ── */
+  function applyEvent(name, ev) {
+    var d = dynBy[name];
+    var run = SC.runs[name];
+    var lane = $("lanes").querySelector('.lane[data-name="' + name + '"]');
+    if (!lane) return;
+
+    var st = lane.querySelector(".lane-state");
+    st.textContent = stateLabel(d, ev.state);
+    st.classList.add("live");
+
+    var cls = "";
+    if (ev.decision === "rejected") cls = "rejected";
+    else if (ev.decision === "approved") cls = "approved";
+    else if (ev.warning) cls = "warning";
+
+    var box = lane.querySelector(".lane-events");
+    var row = document.createElement("div");
+    row.className = "ev " + cls;
+    row.innerHTML =
+      '<span class="t">' + ev.t + " 分</span>" +
+      '<span class="who">' + esc(roleName(d, ev.actor)) + "</span>" +
+      '<span class="txt">' + esc(ev.text) + "</span>";
+    box.appendChild(row);
+
+    while (box.children.length > 3) box.removeChild(box.firstChild);
+
+    if (ev.warning) {
+      lane.classList.add("done");
+      markDone(name);
+    }
+  }
+
+  function markDone(name) {
+    var s = state[name];
+    var run = SC.runs[name];
+    if (!s || s.done) return;
+    s.done = true;
+    s.finishTime = run.finishedAt;
+
+    var lane = $("lanes").querySelector('.lane[data-name="' + name + '"]');
+    if (!lane) return;
+    lane.classList.add("done");
+
+    var d = dynBy[name];
+    var r = run.result;
+    var passed = r.passed.length;
+    var total = SC.task.acceptance.length;
+    var box = lane.querySelector(".lane-result");
+    box.innerHTML =
+      "<span>验收 <b>" + passed + "/" + total + "</b></span>" +
+      "<span>驳回 <b>" + r.rejected + "</b></span>" +
+      "<span>遗留风险 <b>" + r.residualRisk + "</b></span>" +
+      "<span>质量分 <b class=\"score\">" + r.score + "</b></span>";
+    box.classList.add("show");
+  }
+
+  /* ── 主循环 ── */
+  function tick() {
+    if (!running) return;
+    vtime += MIN_PER_TICK * speed;
+
+    var allDone = true;
+
+    selected.forEach(function (name) {
+      var run = SC.runs[name];
+      var s = state[name];
+      if (!run || !s) return;
+
+      while (s.pointer < s.events.length && s.events[s.pointer].t <= vtime) {
+        applyEvent(name, s.events[s.pointer]);
+        s.pointer++;
+      }
+
+      if (!s.done && vtime >= run.finishedAt) {
+        markDone(name);
+      }
+
+      if (s.pointer < s.events.length) allDone = false;
+    });
+
+    updateAll();
+
+    if (allDone) {
+      stop();
+      $("btnStart").textContent = "已结束";
+      $("btnStart").disabled = true;
+      showSummary();
+    }
+  }
+
+  /* ── 刷新进度、排名 ── */
+  function updateAll() {
+    $("clock").textContent = Math.floor(vtime) + " 分";
+
+    var rows = selected.map(function (name) {
+      var run = SC.runs[name];
+      var d = dynBy[name];
+      var s = state[name];
+      var lane = $("lanes").querySelector('.lane[data-name="' + name + '"]');
+      if (!run || !d || !s || !lane) return null;
+
+      var pct;
+      if (s.done) {
+        pct = 100;
+        lane.querySelector(".lane-time").textContent = run.finishedAt + " 分";
+      } else {
+        var watched = Math.max(run.finishedAt, 1);
+        pct = Math.min(99, Math.round((vtime / watched) * 100));
+        lane.querySelector(".lane-time").textContent = Math.floor(vtime) + " 分";
+      }
+      lane.querySelector(".lane-fill").style.width = pct + "%";
+
+      return {
+        name: name,
+        d: d,
+        done: s.done,
+        finishTime: s.finishTime,
+        pct: pct,
+        progress: Math.min(vtime, run.finishedAt) / run.finishedAt
+      };
+    }).filter(Boolean);
+
+    rows.sort(function (a, b) {
+      if (a.done && b.done) return a.finishTime - b.finishTime;
+      if (a.done) return -1;
+      if (b.done) return 1;
+      return b.progress - a.progress;
+    });
+
+    var medals = ["1", "2", "3", "4", "5", "6"];
+
+    $("rankList").innerHTML = rows.map(function (r, i) {
+      var lane = $("lanes").querySelector('.lane[data-name="' + r.name + '"]');
+      var badge = lane.querySelector(".rank-badge");
+      if (r.done) {
+        badge.textContent = medals[rows.filter(function (x) { return x.done; })
+          .sort(function (a, b) { return a.finishTime - b.finishTime; })
+          .findIndex(function (x) { return x.name === r.name; })] || "•";
+        badge.classList.add("show");
+      } else {
+        badge.classList.remove("show");
+      }
+
+      var meta = r.done
+        ? r.finishTime + " 分 · 质量 " + SC.runs[r.name].result.score
+        : "进行中 · " + r.pct + "%";
+
+      return '<li style="--lane-accent:' + r.d.colorScheme.accent + '">' +
+        '<span class="pos">' + (i + 1) + "</span>" +
+        '<span class="nm serif">' + esc(shortName(r.d)) + "</span>" +
+        '<span class="bar"><i style="width:' + r.pct + '%"></i></span>' +
+        '<span class="meta">' + meta + "</span></li>";
+    }).join("");
+  }
+
+  /* ── 散点图 ── */
+  function showSummary() {
+    var panel = $("summaryPanel");
+    panel.hidden = false;
+    requestAnimationFrame(drawScatter);
+  }
+
+  function drawScatter() {
+    var cv = $("scatter");
+    if (!cv) return;
+    var rect = cv.getBoundingClientRect();
+    if (!rect.width) return;
+
+    var dpr = window.devicePixelRatio || 1;
+    var W = rect.width;
+    var H = 340;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    cv.style.height = H + "px";
+
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var pad = { l: 52, r: 30, t: 26, b: 44 };
+    var maxT = 78;
+    var minQ = 40;
+    var maxQ = 100;
+
+    function X(t) { return pad.l + (t / maxT) * (W - pad.l - pad.r); }
+    function Y(q) { return pad.t + (1 - (q - minQ) / (maxQ - minQ)) * (H - pad.t - pad.b); }
+
+    var css = getComputedStyle(document.documentElement);
+    var cBorder = css.getPropertyValue("--border").trim() || "#453a2c";
+    var cMuted = css.getPropertyValue("--text-muted").trim() || "#6a5a4a";
+    var cDim = css.getPropertyValue("--text-dim").trim() || "#9a8a7a";
+
+    // 网格
+    ctx.strokeStyle = cBorder;
+    ctx.fillStyle = cMuted;
+    ctx.lineWidth = 1;
+    ctx.font = '11px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
+
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (var q = minQ; q <= maxQ; q += 10) {
+      var y = Y(q);
+      ctx.globalAlpha = .35;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillText(q, pad.l - 10, y);
+    }
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    for (var t = 0; t <= maxT; t += 15) {
+      var x = X(t);
+      ctx.globalAlpha = .2;
+      ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, H - pad.b); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillText(t + " 分", x, H - pad.b + 10);
+    }
+
+    // 轴标题
+    ctx.fillStyle = cDim;
+    ctx.font = '12px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText("完成用时 →", (pad.l + W - pad.r) / 2, H - 20);
+    ctx.save();
+    ctx.translate(16, (pad.t + H - pad.b) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText("质量分 →", 0, 0);
+    ctx.restore();
+
+    // 点
+    var pts = selected.map(function (name) {
+      return { name: name, d: dynBy[name], r: SC.runs[name] };
+    }).filter(function (p) { return p.d && p.r; });
+
+    pts.sort(function (a, b) { return a.r.finishedAt - b.r.finishedAt; });
+
+    pts.forEach(function (p) {
+      var x = X(p.r.finishedAt);
+      var y = Y(p.r.result.score);
+      var color = p.d.colorScheme.accent;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 20, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = .12;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 6, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(20,16,11,.8)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.font = '13px "Noto Serif SC", "Songti SC", "SimSun", serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(shortName(p.d), x + 12, y - 1);
+
+      ctx.fillStyle = cMuted;
+      ctx.font = '10px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
+      ctx.fillText(p.r.result.score + "分", x + 12, y + 12);
+    });
+  }
+
+  /* ── 事件绑定 ── */
+  $("btnStart").addEventListener("click", start);
+  $("btnReset").addEventListener("click", reset);
+
+  Array.prototype.forEach.call($("speedGroup").children, function (btn) {
+    btn.addEventListener("click", function () {
+      speed = parseFloat(btn.getAttribute("data-speed"));
+      Array.prototype.forEach.call($("speedGroup").children, function (b) {
+        b.classList.toggle("on", b === btn);
+      });
+    });
+  });
+
+  window.addEventListener("resize", function () {
+    if (!$("summaryPanel").hidden) drawScatter();
+  });
+
+  /* ── 初始化 ── */
+  renderTask();
+  renderChips();
+  reset();
+})();
+</script>
+</body>
+</html>
