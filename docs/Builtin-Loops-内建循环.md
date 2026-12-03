@@ -236,69 +236,19 @@ graph TB
 
 ---
 
-## 在 llama.cpp 上的实现策略
+## 落地方式
 
-以下实现对应五大构建块中的四个执行组件（循环调度器对应 Automation，Worktree 管理对应 Worktrees，Skill 加载对应 Skills，记忆层对应 Memory），以及 Router Mode 基础层。Sub-agent（制定者/检查者分离）在运行时由循环调度器按朝代配置实例化。
+这些构建块不需要自建。用成熟的 agent 工具，它们大多已有现成对应：
 
-### 基础层：Router Mode
+| 构建块 | 现代落地 |
+|---|---|
+| Automation | 定时任务、cron、事件触发 |
+| Worktree | git worktree、容器 / 沙箱 |
+| Skill | 项目内的 skills 目录、规则文件 |
+| Sub-agent | reviewer / 验证者子智能体 |
+| Memory | 会话记录、项目文档、外部数据库 |
 
-llama.cpp 的 Router Mode 提供多模型服务底座：
-
-```
-llama-server --models-dir ./gguf_models --models-max 4 -c 8192 -ngl 99
-```
-
-这将启动一个 OpenAI 兼容的 API，每个模型通过文件名寻址。路由引擎根据任务类型和当前朝代角色分配选择调用哪个模型。
-
-### 循环调度器（↔ Automation）
-
-轻量级 Python 调度器管理执行循环。Automation 构建块（定时/事件/状态驱动）在此实现：
-
-- **定时驱动**：朝代定义的节奏（早朝频率）
-- **事件驱动**：用户提交的任务触发立即执行
-- **状态驱动**：一个任务的完成触发依赖任务（尚书省向多部门派发）
-
-### Worktree 管理（↔ Worktrees）
-
-针对并行执行模式（周、唐六部、宋）。Worktrees 构建块在此实现：
-
-```python
-# 思路：每个并行 Agent 获得一个隔离工作空间
-import tempfile
-
-class WorktreeManager:
-    def create_worktree(self, agent_id, base_branch="main"):
-        path = tempfile.mkdtemp(prefix=f"worktree_{agent_id}_")
-        return path
-
-    def destroy_worktree(self, path):
-        pass
-```
-
-### Skill 加载（↔ Skills）
-
-每个 Agent 在实例化时加载其 Skill 定义。Skills 构建块在此实现：
-
-```python
-# 思路：Skill 定义 Agent 行为
-class AgentSkill:
-    def __init__(self, role_name):
-        self.soul = load_markdown(f"skills/{role_name}/SOUL.md")
-        self.rules = load_yaml(f"skills/{role_name}/rules.yaml")
-```
-
-### 记忆层（↔ Memory）
-
-Memory 构建块在此实现：
-
-```python
-# 思路：三层记忆
-class Memory:
-    def __init__(self):
-        self.hot = SQLiteMemory()    # 活跃状态
-        self.warm = FileMemory()     # 已完成任务
-        self.cold = ArchiveFile()    # 历史模式
-```
+古代的"制度"是这些组件的**组合方式与约束条件**，而不是组件本身。图谱要保留下来的正是组合方式——谁在什么时候触发、谁的输出必须经过谁、驳回几次之后升级给谁。
 
 ---
 

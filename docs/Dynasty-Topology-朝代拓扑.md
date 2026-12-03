@@ -4,6 +4,8 @@
 
 > 以下各节的"内建循环映射"使用 `Builtin-Loops-内建循环.md` 定义的五大构建块（Automation / Worktree / Skill / Sub-agent / Memory）作为分析框架来描述各朝代的制度特征。
 
+> **关于角色数量**：本文档描述各朝代的完整官制蓝图，包含全部可考机构；`index.html` 与 `data/topologies.js` 中收录的是提炼后的精简拓扑，只保留体现该朝代核心差异的关键角色。两者数量不一致时，以图谱数据为准。
+
 ---
 
 ## 1. 炎黄 · Yan-Huang Era (c. 2700 BCE)
