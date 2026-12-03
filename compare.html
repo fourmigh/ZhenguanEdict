@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>对比 · 同一件事在十个朝代 · ZhenguanEdict</title>
+<title>对比 · 同一事件在十个朝代 · ZhenguanEdict</title>
 <style>
 :root {
   --accent: #D4A84B;
@@ -68,11 +68,7 @@ body::before {
 
 .brand b { color: var(--accent); font-weight: 600; }
 
-.page-nav {
-  display: flex;
-  gap: 4px;
-  margin-left: auto;
-}
+.page-nav { display: flex; gap: 4px; margin-left: auto; }
 
 .page-nav a {
   text-decoration: none;
@@ -94,9 +90,58 @@ body::before {
   font-weight: 600;
 }
 
+/* 事件选择器 */
+.event-picker { margin-top: 24px; }
+
+.picker-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--text-dim);
+}
+
+.picker-head .hint { font-size: 11px; color: var(--text-muted); letter-spacing: .04em; }
+
+.event-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.event-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 13.5px;
+  letter-spacing: .03em;
+  padding: 6px 13px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all .18s;
+}
+
+.event-chip:hover { border-color: var(--accent-dim); color: var(--text); }
+
+.event-chip.on {
+  color: var(--text);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg2));
+}
+
+.event-chip .ec-dyn {
+  font-size: 11px;
+  color: var(--chip-accent, var(--accent));
+  letter-spacing: .06em;
+}
+
+.event-chip.on .ec-dyn { color: var(--chip-accent, var(--accent)); }
+
 /* 任务卡 */
 .mission {
-  margin-top: 26px;
+  margin-top: 20px;
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
   background: var(--bg2);
@@ -114,17 +159,47 @@ body::before {
 .mission h1 {
   margin: 8px 0 0;
   font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 600;
-  letter-spacing: .03em;
+  letter-spacing: .04em;
 }
 
-.mission .m-summary {
-  margin: 8px 0 0;
+.mission .m-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: .04em;
+}
+
+.mission .m-meta .tag {
+  color: var(--accent-dim);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  padding: 1px 7px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.mission .m-brief {
+  margin: 10px 0 0;
   font-size: 14px;
   color: var(--text-dim);
   max-width: 820px;
 }
+
+.mission .m-hist {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--accent-dim);
+  background: var(--bg3);
+  font-size: 13px;
+  color: var(--text-dim);
+  border-radius: 0 3px 3px 0;
+}
+
+.mission .m-hist b { color: var(--accent); font-weight: 600; }
 
 .acceptance {
   display: flex;
@@ -151,20 +226,8 @@ body::before {
   display: inline-block;
 }
 
-/* 选择器 */
-.picker { margin-top: 24px; }
-
-.picker-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 10px;
-  font-size: 13px;
-  letter-spacing: .1em;
-  color: var(--text-dim);
-}
-
-.picker-head .hint { font-size: 11px; color: var(--text-muted); letter-spacing: .04em; }
+/* 朝代选择 */
+.dyn-picker { margin-top: 20px; }
 
 .dyn-chips { display: flex; flex-wrap: wrap; gap: 7px; }
 
@@ -179,7 +242,6 @@ body::before {
   border-radius: 3px;
   cursor: pointer;
   transition: all .18s;
-  position: relative;
 }
 
 .chip:hover { border-color: var(--accent-dim); color: var(--text); }
@@ -285,7 +347,7 @@ body::before {
   background: var(--bg2);
   border-radius: 4px;
   padding: 14px 18px 14px 16px;
-  transition: border-color .25s, opacity .25s;
+  transition: border-color .25s;
 }
 
 .lane.done { border-color: color-mix(in srgb, var(--lane-accent) 45%, var(--border)); }
@@ -320,6 +382,19 @@ body::before {
   font-size: 17px;
   letter-spacing: .06em;
 }
+
+.lane-verdict {
+  font-size: 11px;
+  letter-spacing: .05em;
+  padding: 2px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.lane-verdict.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.lane-verdict.partial { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.lane-verdict.fail { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
 
 .lane-state {
   font-size: 11px;
@@ -360,11 +435,20 @@ body::before {
   transition: width .12s linear;
 }
 
+.lane-hist {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  letter-spacing: .02em;
+}
+
+.lane-hist b { color: var(--text-dim); font-weight: 600; }
+
 .lane-events {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  margin-top: 10px;
+  margin-top: 8px;
   min-height: 20px;
 }
 
@@ -388,15 +472,10 @@ body::before {
   font-variant-numeric: tabular-nums;
 }
 
-.ev .who {
-  flex: 0 0 auto;
-  color: var(--lane-accent);
-}
+.ev .who { flex: 0 0 auto; color: var(--lane-accent); }
 
 .ev.rejected .txt { color: var(--bad); }
 .ev.approved .txt { color: var(--ok); }
-.ev.warning .txt { color: var(--warn); font-weight: 600; }
-.ev.warning .who { color: var(--warn); }
 
 .lane-result {
   display: flex;
@@ -415,12 +494,7 @@ body::before {
 
 .lane-result.show { opacity: 1; max-height: 80px; }
 
-.lane-result b {
-  color: var(--text);
-  font-weight: 600;
-  margin-left: 3px;
-}
-
+.lane-result b { color: var(--text); font-weight: 600; margin-left: 3px; }
 .lane-result .score { color: var(--lane-accent); font-weight: 700; }
 
 /* 排名 */
@@ -472,6 +546,7 @@ h2.section::after {
 }
 
 .rank-list .nm { min-width: 64px; }
+.rank-list .vd { font-size: 11px; color: var(--text-muted); }
 
 .rank-list .bar {
   flex: 1;
@@ -492,13 +567,12 @@ h2.section::after {
   font-size: 12px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
-  min-width: 120px;
+  min-width: 128px;
   text-align: right;
 }
 
 /* 散点图 */
 .summary { margin-top: 38px; }
-
 .summary[hidden] { display: none; }
 
 .scatter-box {
@@ -530,12 +604,17 @@ canvas#scatter { display: block; width: 100%; }
   line-height: 1.7;
 }
 
+/* 不适用提示 */
+.lane.inapplicable { opacity: .75; }
+
 @media (max-width: 720px) {
   .wrap { padding: 0 16px 44px; }
-  .mission h1 { font-size: 18px; }
+  .mission h1 { font-size: 19px; }
   .speed { margin-left: 0; }
   .clock { margin-left: auto; }
   .lane-result { gap: 4px 12px; }
+  .lane-head { flex-wrap: wrap; }
+  .lane-time { margin-left: 0; }
 }
 </style>
 </head>
@@ -550,16 +629,26 @@ canvas#scatter { display: block; width: 100%; }
     </nav>
   </header>
 
+  <section class="event-picker">
+    <div class="picker-head">
+      <span>选一个事件</span>
+      <span class="hint">来自各朝代的默认事件，选一个让它在所选朝代重演</span>
+    </div>
+    <div class="event-chips" id="eventChips"></div>
+  </section>
+
   <section class="mission">
-    <div class="m-label">基准任务 · 同一件事</div>
-    <h1 id="taskTitle"></h1>
-    <p class="m-summary" id="taskSummary"></p>
+    <div class="m-label">基准事件 · 跨朝重演</div>
+    <h1 id="evTitle"></h1>
+    <div class="m-meta" id="evMeta"></div>
+    <p class="m-brief" id="evBrief"></p>
+    <div class="m-hist" id="evHist"></div>
     <div class="acceptance" id="acceptance"></div>
   </section>
 
-  <section class="picker">
+  <section class="dyn-picker">
     <div class="picker-head">
-      <span>选择朝代</span>
+      <span>在哪些朝代重演</span>
       <span class="hint">可多选，至少两个才有对比</span>
     </div>
     <div class="dyn-chips" id="dynChips"></div>
@@ -588,28 +677,25 @@ canvas#scatter { display: block; width: 100%; }
     <h2 class="section">跑完之后</h2>
     <div class="scatter-box">
       <div class="scatter-title">完成用时 × 质量分</div>
-      <div class="scatter-sub">越靠左上越好；这条曲线说明：没有免费的审核，也没有无代价的速度。</div>
+      <div class="scatter-sub">越靠左上越好。同一起点，不同制度，代价不同。</div>
       <canvas id="scatter"></canvas>
     </div>
-    <p class="note">
-      流程差异来自各朝代真实的状态机定义；完成用时与质量指标为情景编排（<code>source: simulated</code>），
-      用于呈现制度权衡，不代表真实模型执行结果。
-    </p>
+    <p class="note" id="summaryNote"></p>
   </section>
 
 </div>
 
 <script src="data/topologies.js"></script>
-<script src="data/scenarios.js"></script>
+<script src="data/events.js"></script>
 <script>
 (function () {
   "use strict";
 
   var TOPO = window.ZHENGUAN_DATA;
-  var SC = window.ZHENGUAN_SCENARIO;
+  var LIB = window.ZHENGUAN_EVENTS;
 
-  if (!TOPO || !SC) {
-    document.getElementById("taskTitle").textContent = "数据未加载";
+  if (!TOPO || !LIB) {
+    document.getElementById("evTitle").textContent = "数据未加载";
     return;
   }
 
@@ -619,12 +705,47 @@ canvas#scatter { display: block; width: 100%; }
   var TICK_MS = 50;
   var MIN_PER_TICK = 0.35;
 
-  var selected = ["yanhuang", "suitang", "qing"];
+  var currentEvent = LIB.events.filter(function (e) { return e.id === "wanganshi"; })[0] || LIB.events[0];
+  var selected = ["yanhuang", "qin", "han", "suitang", "song", "qing"];
   var speed = 1;
   var running = false;
   var vtime = 0;
   var timer = null;
   var state = {};
+  var sims = {};
+
+  var VERDICT_MAP = {
+    "成功": { cls: "ok", short: "成功" },
+    "部分成功": { cls: "partial", short: "部分" },
+    "失败": { cls: "fail", short: "失败" }
+  };
+
+  var REASONS = {
+    reform: ["条款触动既得利益", "缺财政来源", "地方执行走样"],
+    engineering: ["民力估算不足", "预算超支", "工期过紧"],
+    war: ["补给线过长", "情报不足", "盟军协调不畅"],
+    relocation: ["旧贵族反对", "新都未备", "迁徙成本过高"],
+    institution: ["封国边界不清", "礼制冲突", "中央失控风险"],
+    expedition: ["船队耗费过巨", "航线不明", "朝贡难以为继"]
+  };
+
+  var EXEC_TEXT = {
+    reform: "推行新法，阻力重重",
+    engineering: "征发民力，开工",
+    war: "集结兵力，接战",
+    relocation: "迁移宗庙与民户",
+    institution: "划定封国，颁行礼制",
+    expedition: "建造船队，扬帆远航"
+  };
+
+  var TYPE_CN = {
+    reform: "改革",
+    engineering: "工程",
+    war: "战争",
+    relocation: "迁都",
+    institution: "制度",
+    expedition: "远征"
+  };
 
   function $(id) { return document.getElementById(id); }
 
@@ -648,17 +769,174 @@ canvas#scatter { display: block; width: 100%; }
     return found ? found.displayName : id;
   }
 
-  /* ── 任务卡 ── */
-  function renderTask() {
-    $("taskTitle").textContent = SC.task.title;
-    $("taskSummary").textContent = SC.task.summary;
-    $("acceptance").innerHTML = SC.task.acceptance.map(function (a) {
-      return '<span class="acc"><i></i>' + esc(a.label) + "</span>";
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* ── 推演引擎 ── */
+  function simulate(dynName, ev) {
+    var inst = LIB.institutions[dynName];
+    var diff = ev.difficulty;
+
+    var power = 0.6 * inst.capacity + 0.4 * inst.centralization;
+    var audit = inst.review * inst.correction;
+
+    var s = 0.5 * power + 0.2 * audit + 0.15 * inst.fiscal +
+            0.15 * (1 - diff.resistance) - 0.25 * diff.scale + 0.1;
+    s = clamp(s, 0, 1);
+
+    var rejections = Math.round(diff.resistance * inst.review * (1 - diff.clarity) * 4);
+    var risk = Math.round(clamp(diff.scale * 0.6 + diff.resistance * 0.4 - audit * 0.8, 0, 1) * 5);
+
+    var verdict;
+    if (dynName === ev.dynasty) {
+      verdict = ev.historicalVerdict;
+      s = verdict === "成功" ? 0.8 : verdict === "部分成功" ? 0.55 : 0.3;
+    } else {
+      verdict = s >= 0.50 ? "成功" : s >= 0.40 ? "部分成功" : "失败";
+    }
+
+    var quality = Math.round(30 + s * 70 - risk * 2);
+    if (verdict === "失败") quality -= 15;
+    if (verdict === "部分成功") quality -= 5;
+    quality = clamp(quality, 5, 98);
+
+    var duration = Math.round((12 + 8 * diff.scale) * (1 + 0.8 * inst.review) / (0.6 + 0.6 * inst.speed));
+    duration = Math.max(8, duration);
+
+    var passedCount = verdict === "成功" ? (risk <= 1 ? 4 : 3)
+                    : verdict === "部分成功" ? 2 : 1;
+
+    return {
+      verdict: verdict,
+      rejections: rejections,
+      risk: risk,
+      duration: duration,
+      quality: quality,
+      passedCount: passedCount,
+      success: s,
+      inapplicable: inst.applicable < 0.4
+    };
+  }
+
+  function recomputeSims() {
+    sims = {};
+    Object.keys(LIB.institutions).forEach(function (name) {
+      sims[name] = simulate(name, currentEvent);
+    });
+  }
+
+  /* ── 生成事件流 ── */
+  function buildFlow(dynName, ev, sim) {
+    var d = dynBy[dynName];
+    var states = {};
+    (d.stateMachine.states || []).forEach(function (s) { states[s.key] = true; });
+
+    function pick(layer) {
+      var found = (d.roles || []).filter(function (r) { return r.abstractLayer === layer; })[0];
+      return found ? found.roleId : null;
+    }
+
+    var decision = pick("decision") || pick("planning") || d.roles[0].roleId;
+    var planner = pick("planning") || decision;
+    var reviewer = pick("review") || planner;
+    var executor = pick("execution") || planner;
+
+    var steps = [];
+    var reasons = REASONS[ev.type] || REASONS.reform;
+
+    steps.push({ state: "pending", actor: decision, text: "接旨：" + ev.title, w: 1 });
+
+    if (states["planning"]) {
+      steps.push({ state: "planning", actor: planner, text: "拟定方案", w: 2 });
+    }
+
+    if (states["reviewing"]) {
+      for (var i = 0; i < sim.rejections; i++) {
+        steps.push({
+          state: "reviewing", actor: reviewer, decision: "rejected", w: 3,
+          text: "驳回：" + reasons[i % reasons.length]
+        });
+        if (states["replanning"]) {
+          steps.push({ state: "replanning", actor: planner, text: "修改方案", w: 1 });
+        }
+        if (states["planning"]) {
+          steps.push({ state: "planning", actor: planner, text: "重新起草", w: 2 });
+        }
+      }
+      steps.push({ state: "reviewing", actor: reviewer, decision: "approved", text: "准奏", w: 3 });
+    }
+
+    if (states["dispatching"]) {
+      steps.push({ state: "dispatching", actor: planner, text: "派发执行", w: 1 });
+    }
+    if (states["executing"]) {
+      steps.push({ state: "executing", actor: executor, text: EXEC_TEXT[ev.type] || "执行", w: 4 });
+    }
+    if (states["validating"]) {
+      steps.push({ state: "validating", actor: reviewer, text: "核验", w: 2 });
+    }
+
+    var doneActor = executor;
+    steps.push({
+      state: "completed", actor: doneActor, w: 1,
+      text: "结果：" + sim.verdict + (sim.inapplicable ? "（制度不匹配）" : "")
+    });
+
+    // 按权重分配时间点
+    var totalW = 0;
+    steps.forEach(function (s) { totalW += s.w; });
+    var acc = 0;
+    steps.forEach(function (s) {
+      acc += s.w;
+      s.t = Math.round(sim.duration * acc / totalW);
+    });
+    steps[0].t = 0;
+
+    return steps;
+  }
+
+  /* ── 渲染 ── */
+  function renderEventChips() {
+    $("eventChips").innerHTML = LIB.events.map(function (ev) {
+      var d = dynBy[ev.dynasty];
+      var on = ev.id === currentEvent.id;
+      return '<button type="button" class="event-chip' + (on ? " on" : "") +
+        '" data-id="' + ev.id + '" style="--chip-accent:' + (d ? d.colorScheme.accent : "var(--accent)") + '">' +
+        '<span class="ec-dyn">' + esc(d ? shortName(d) : "") + "</span>" +
+        '<span class="ec-title">' + esc(ev.title) + "</span></button>";
+    }).join("");
+
+    Array.prototype.forEach.call($("eventChips").children, function (btn) {
+      btn.addEventListener("click", function () {
+        if (running) return;
+        var id = btn.getAttribute("data-id");
+        var found = LIB.events.filter(function (e) { return e.id === id; })[0];
+        if (!found) return;
+        currentEvent = found;
+        renderEventChips();
+        renderEventCard();
+        recomputeSims();
+        buildLanes();
+        reset();
+      });
+    });
+  }
+
+  function renderEventCard() {
+    var ev = currentEvent;
+    var d = dynBy[ev.dynasty];
+    $("evTitle").textContent = ev.title;
+    $("evMeta").innerHTML =
+      '<span class="tag">' + esc(TYPE_CN[ev.type] || ev.type) + "</span>" +
+      "<span>" + esc(d ? d.displayName : ev.dynasty) + "</span>" +
+      "<span>" + esc(ev.year) + "</span>";
+    $("evBrief").textContent = ev.brief;
+    $("evHist").innerHTML = "<b>史实结局：</b>" + esc(ev.historical);
+    $("acceptance").innerHTML = ev.acceptance.map(function (a) {
+      return '<span class="acc"><i></i>' + esc(a) + "</span>";
     }).join("");
   }
 
-  /* ── 朝代选择 ── */
-  function renderChips() {
+  function renderDynChips() {
     $("dynChips").innerHTML = TOPO.dynasties.map(function (d) {
       var on = selected.indexOf(d.name) !== -1;
       return '<button type="button" class="chip' + (on ? " on" : "") +
@@ -678,33 +956,39 @@ canvas#scatter { display: block; width: 100%; }
           if (selected.length <= 2) return;
           selected.splice(i, 1);
         }
-        renderChips();
+        renderDynChips();
         buildLanes();
         updateAll();
       });
     });
   }
 
-  /* ── 泳道 ── */
   function buildLanes() {
     var host = $("lanes");
     host.innerHTML = "";
     selected.forEach(function (name) {
       var d = dynBy[name];
-      var run = SC.runs[name];
-      if (!d || !run) return;
+      var sim = sims[name];
+      if (!d || !sim) return;
+
+      var v = VERDICT_MAP[sim.verdict] || VERDICT_MAP["失败"];
+      var isOrigin = name === currentEvent.dynasty;
 
       var el = document.createElement("article");
-      el.className = "lane";
+      el.className = "lane" + (sim.inapplicable ? " inapplicable" : "");
       el.setAttribute("data-name", name);
       el.style.setProperty("--lane-accent", d.colorScheme.accent);
       el.innerHTML =
         '<div class="lane-head">' +
           '<span class="rank-badge"></span>' +
           '<span class="lane-name serif">' + esc(shortName(d)) + "</span>" +
+          '<span class="lane-verdict ' + v.cls + '">' + esc(v.short) + "</span>" +
           '<span class="lane-state">待开始</span>' +
           '<span class="lane-time">—</span>' +
         "</div>" +
+        (isOrigin
+          ? '<div class="lane-hist"><b>本朝事件</b> · 史实：' + esc(currentEvent.historical) + "</div>"
+          : '<div class="lane-hist"><b>重演</b> · ' + esc((d.meta && d.meta.collaboration) || d.description) + "</div>") +
         '<div class="lane-bar"><div class="lane-fill"></div></div>' +
         '<div class="lane-events"></div>' +
         '<div class="lane-result"></div>';
@@ -716,13 +1000,13 @@ canvas#scatter { display: block; width: 100%; }
 
   function resetState() {
     selected.forEach(function (name) {
-      var run = SC.runs[name];
-      if (!run) return;
+      var sim = sims[name];
+      if (!sim) return;
       state[name] = {
         pointer: 0,
         done: false,
         finishTime: null,
-        events: run.events.slice().sort(function (a, b) { return a.t - b.t; })
+        events: buildFlow(name, currentEvent, sim)
       };
     });
   }
@@ -752,10 +1036,8 @@ canvas#scatter { display: block; width: 100%; }
     timer = setInterval(tick, TICK_MS);
   }
 
-  /* ── 应用单个事件 ── */
   function applyEvent(name, ev) {
     var d = dynBy[name];
-    var run = SC.runs[name];
     var lane = $("lanes").querySelector('.lane[data-name="' + name + '"]');
     if (!lane) return;
 
@@ -763,10 +1045,8 @@ canvas#scatter { display: block; width: 100%; }
     st.textContent = stateLabel(d, ev.state);
     st.classList.add("live");
 
-    var cls = "";
-    if (ev.decision === "rejected") cls = "rejected";
-    else if (ev.decision === "approved") cls = "approved";
-    else if (ev.warning) cls = "warning";
+    var cls = ev.decision === "rejected" ? "rejected"
+            : ev.decision === "approved" ? "approved" : "";
 
     var box = lane.querySelector(".lane-events");
     var row = document.createElement("div");
@@ -777,39 +1057,29 @@ canvas#scatter { display: block; width: 100%; }
       '<span class="txt">' + esc(ev.text) + "</span>";
     box.appendChild(row);
 
-    while (box.children.length > 3) box.removeChild(box.firstChild);
-
-    if (ev.warning) {
-      lane.classList.add("done");
-      markDone(name);
-    }
+    while (box.children.length > 4) box.removeChild(box.firstChild);
   }
 
   function markDone(name) {
     var s = state[name];
-    var run = SC.runs[name];
+    var sim = sims[name];
     if (!s || s.done) return;
     s.done = true;
-    s.finishTime = run.finishedAt;
+    s.finishTime = sim.duration;
 
     var lane = $("lanes").querySelector('.lane[data-name="' + name + '"]');
     if (!lane) return;
     lane.classList.add("done");
 
-    var d = dynBy[name];
-    var r = run.result;
-    var passed = r.passed.length;
-    var total = SC.task.acceptance.length;
     var box = lane.querySelector(".lane-result");
     box.innerHTML =
-      "<span>验收 <b>" + passed + "/" + total + "</b></span>" +
-      "<span>驳回 <b>" + r.rejected + "</b></span>" +
-      "<span>遗留风险 <b>" + r.residualRisk + "</b></span>" +
-      "<span>质量分 <b class=\"score\">" + r.score + "</b></span>";
+      "<span>验收 <b>" + sim.passedCount + "/" + currentEvent.acceptance.length + "</b></span>" +
+      "<span>驳回 <b>" + sim.rejections + "</b></span>" +
+      "<span>遗留风险 <b>" + sim.risk + "</b></span>" +
+      "<span>质量分 <b class=\"score\">" + sim.quality + "</b></span>";
     box.classList.add("show");
   }
 
-  /* ── 主循环 ── */
   function tick() {
     if (!running) return;
     vtime += MIN_PER_TICK * speed;
@@ -817,19 +1087,16 @@ canvas#scatter { display: block; width: 100%; }
     var allDone = true;
 
     selected.forEach(function (name) {
-      var run = SC.runs[name];
       var s = state[name];
-      if (!run || !s) return;
+      var sim = sims[name];
+      if (!s || !sim) return;
 
       while (s.pointer < s.events.length && s.events[s.pointer].t <= vtime) {
         applyEvent(name, s.events[s.pointer]);
         s.pointer++;
       }
 
-      if (!s.done && vtime >= run.finishedAt) {
-        markDone(name);
-      }
-
+      if (!s.done && vtime >= sim.duration) markDone(name);
       if (s.pointer < s.events.length) allDone = false;
     });
 
@@ -843,35 +1110,29 @@ canvas#scatter { display: block; width: 100%; }
     }
   }
 
-  /* ── 刷新进度、排名 ── */
   function updateAll() {
     $("clock").textContent = Math.floor(vtime) + " 分";
 
     var rows = selected.map(function (name) {
-      var run = SC.runs[name];
+      var sim = sims[name];
       var d = dynBy[name];
       var s = state[name];
       var lane = $("lanes").querySelector('.lane[data-name="' + name + '"]');
-      if (!run || !d || !s || !lane) return null;
+      if (!sim || !d || !s || !lane) return null;
 
       var pct;
       if (s.done) {
         pct = 100;
-        lane.querySelector(".lane-time").textContent = run.finishedAt + " 分";
+        lane.querySelector(".lane-time").textContent = sim.duration + " 分";
       } else {
-        var watched = Math.max(run.finishedAt, 1);
-        pct = Math.min(99, Math.round((vtime / watched) * 100));
+        pct = Math.min(99, Math.round((vtime / Math.max(sim.duration, 1)) * 100));
         lane.querySelector(".lane-time").textContent = Math.floor(vtime) + " 分";
       }
       lane.querySelector(".lane-fill").style.width = pct + "%";
 
       return {
-        name: name,
-        d: d,
-        done: s.done,
-        finishTime: s.finishTime,
-        pct: pct,
-        progress: Math.min(vtime, run.finishedAt) / run.finishedAt
+        name: name, d: d, sim: sim, done: s.done, finishTime: s.finishTime, pct: pct,
+        progress: Math.min(vtime, sim.duration) / sim.duration
       };
     }).filter(Boolean);
 
@@ -882,36 +1143,41 @@ canvas#scatter { display: block; width: 100%; }
       return b.progress - a.progress;
     });
 
-    var medals = ["1", "2", "3", "4", "5", "6"];
+    var doneRows = rows.filter(function (r) { return r.done; })
+      .sort(function (a, b) { return a.finishTime - b.finishTime; });
 
     $("rankList").innerHTML = rows.map(function (r, i) {
       var lane = $("lanes").querySelector('.lane[data-name="' + r.name + '"]');
       var badge = lane.querySelector(".rank-badge");
       if (r.done) {
-        badge.textContent = medals[rows.filter(function (x) { return x.done; })
-          .sort(function (a, b) { return a.finishTime - b.finishTime; })
-          .findIndex(function (x) { return x.name === r.name; })] || "•";
+        var pos = doneRows.findIndex(function (x) { return x.name === r.name; });
+        badge.textContent = pos + 1;
         badge.classList.add("show");
       } else {
         badge.classList.remove("show");
       }
 
+      var v = VERDICT_MAP[r.sim.verdict] || VERDICT_MAP["失败"];
       var meta = r.done
-        ? r.finishTime + " 分 · 质量 " + SC.runs[r.name].result.score
+        ? r.finishTime + " 分 · 质量 " + r.sim.quality
         : "进行中 · " + r.pct + "%";
 
       return '<li style="--lane-accent:' + r.d.colorScheme.accent + '">' +
         '<span class="pos">' + (i + 1) + "</span>" +
         '<span class="nm serif">' + esc(shortName(r.d)) + "</span>" +
+        '<span class="vd">' + esc(v.short) + "</span>" +
         '<span class="bar"><i style="width:' + r.pct + '%"></i></span>' +
         '<span class="meta">' + meta + "</span></li>";
     }).join("");
   }
 
-  /* ── 散点图 ── */
   function showSummary() {
     var panel = $("summaryPanel");
     panel.hidden = false;
+    $("summaryNote").innerHTML =
+      "事件「" + esc(currentEvent.title) + "」的推演基于各朝代制度参数（执行力、审核强度、纠错能力等），" +
+      "属于<strong>思想实验</strong>，不是历史预测。" +
+      "本朝结果以史实结局为准，其余为规则推演。";
     requestAnimationFrame(drawScatter);
   }
 
@@ -932,10 +1198,16 @@ canvas#scatter { display: block; width: 100%; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
+    var pts = selected.map(function (name) {
+      return { name: name, d: dynBy[name], sim: sims[name] };
+    }).filter(function (p) { return p.d && p.sim; });
+
+    var maxT = 10;
+    pts.forEach(function (p) { maxT = Math.max(maxT, p.sim.duration); });
+    maxT = Math.ceil(maxT / 10) * 10 + 10;
+
+    var minQ = 0, maxQ = 100;
     var pad = { l: 52, r: 30, t: 26, b: 44 };
-    var maxT = 78;
-    var minQ = 40;
-    var maxQ = 100;
 
     function X(t) { return pad.l + (t / maxT) * (W - pad.l - pad.r); }
     function Y(q) { return pad.t + (1 - (q - minQ) / (maxQ - minQ)) * (H - pad.t - pad.b); }
@@ -945,7 +1217,6 @@ canvas#scatter { display: block; width: 100%; }
     var cMuted = css.getPropertyValue("--text-muted").trim() || "#6a5a4a";
     var cDim = css.getPropertyValue("--text-dim").trim() || "#9a8a7a";
 
-    // 网格
     ctx.strokeStyle = cBorder;
     ctx.fillStyle = cMuted;
     ctx.lineWidth = 1;
@@ -953,7 +1224,7 @@ canvas#scatter { display: block; width: 100%; }
 
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
-    for (var q = minQ; q <= maxQ; q += 10) {
+    for (var q = 0; q <= 100; q += 20) {
       var y = Y(q);
       ctx.globalAlpha = .35;
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
@@ -963,7 +1234,7 @@ canvas#scatter { display: block; width: 100%; }
 
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
-    for (var t = 0; t <= maxT; t += 15) {
+    for (var t = 0; t <= maxT; t += 20) {
       var x = X(t);
       ctx.globalAlpha = .2;
       ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, H - pad.b); ctx.stroke();
@@ -971,27 +1242,21 @@ canvas#scatter { display: block; width: 100%; }
       ctx.fillText(t + " 分", x, H - pad.b + 10);
     }
 
-    // 轴标题
     ctx.fillStyle = cDim;
     ctx.font = '12px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
     ctx.textAlign = "center";
     ctx.fillText("完成用时 →", (pad.l + W - pad.r) / 2, H - 20);
     ctx.save();
-    ctx.translate(16, (pad.t + H - pad.b) / 2);
+    ctx.translate(15, (pad.t + H - pad.b) / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.fillText("质量分 →", 0, 0);
     ctx.restore();
 
-    // 点
-    var pts = selected.map(function (name) {
-      return { name: name, d: dynBy[name], r: SC.runs[name] };
-    }).filter(function (p) { return p.d && p.r; });
-
-    pts.sort(function (a, b) { return a.r.finishedAt - b.r.finishedAt; });
+    pts.sort(function (a, b) { return a.sim.duration - b.sim.duration; });
 
     pts.forEach(function (p) {
-      var x = X(p.r.finishedAt);
-      var y = Y(p.r.result.score);
+      var x = X(p.sim.duration);
+      var y = Y(p.sim.quality);
       var color = p.d.colorScheme.accent;
 
       ctx.beginPath();
@@ -1017,11 +1282,11 @@ canvas#scatter { display: block; width: 100%; }
 
       ctx.fillStyle = cMuted;
       ctx.font = '10px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
-      ctx.fillText(p.r.result.score + "分", x + 12, y + 12);
+      ctx.fillText(p.sim.quality + "分", x + 12, y + 12);
     });
   }
 
-  /* ── 事件绑定 ── */
+  /* ── 绑定 ── */
   $("btnStart").addEventListener("click", start);
   $("btnReset").addEventListener("click", reset);
 
@@ -1039,8 +1304,10 @@ canvas#scatter { display: block; width: 100%; }
   });
 
   /* ── 初始化 ── */
-  renderTask();
-  renderChips();
+  recomputeSims();
+  renderEventChips();
+  renderEventCard();
+  renderDynChips();
   reset();
 })();
 </script>
